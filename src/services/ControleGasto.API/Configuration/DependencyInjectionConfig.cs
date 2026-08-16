@@ -1,0 +1,34 @@
+﻿using ControleGasto.Application.Commands.Categorias.Inserir;
+using ControleGasto.Application.Commands.Gastos.Inserir;
+using ControleGasto.Application.Commands.Tags.Inserir;
+using ControleGasto.Domain.Entities.Categorias;
+using ControleGasto.Domain.Entities.Gastos;
+using ControleGasto.Domain.Entities.Tags;
+using ControleGasto.Infrastructure.Data.Repositories;
+using Core.Mediator;
+using FluentValidation.Results;
+using MediatR;
+
+namespace ControleGasto.API.Configuration
+{
+    public static class DependencyInjectionConfig
+    {
+        public static void RegisterServices(this IServiceCollection services)
+        {
+            // Commands
+            services.AddScoped<IRequestHandler<InserirGastoCommand, ValidationResult>, InserirGastoCommandHandler>();
+            services.AddScoped<IRequestHandler<InserirCategoriaCommand, ValidationResult>, InserirCategoriaCommandHandler>();
+            services.AddScoped<IRequestHandler<InserirTagCommand, ValidationResult>, InserirTagCommandHandler>();
+
+            // Application
+            services.AddScoped<IMediatorHandler, MediatorHandler>();
+
+            // Data
+            services.AddScoped<IGastoRepository, GastoRepository>();
+            services.AddScoped<ICategoriaRepository, CategoriaRepository>();
+            services.AddScoped<ITagRepository, TagRepository>();
+
+            // Queries
+        }
+    }
+}
