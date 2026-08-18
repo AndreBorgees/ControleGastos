@@ -1,6 +1,8 @@
-﻿using ControleGasto.Application.Commands.Categorias.Inserir;
+﻿using ControleGasto.Application.Commands.Categorias.Atualizar;
+using ControleGasto.Application.Commands.Categorias.Inserir;
 using ControleGasto.Application.Commands.Gastos.Inserir;
 using ControleGasto.Application.Commands.Tags.Inserir;
+using ControleGasto.Application.Queries.Categorias;
 using ControleGasto.Domain.Entities.Categorias;
 using ControleGasto.Domain.Entities.Gastos;
 using ControleGasto.Domain.Entities.Tags;
@@ -19,6 +21,7 @@ namespace ControleGasto.API.Configuration
             services.AddScoped<IRequestHandler<InserirGastoCommand, ValidationResult>, InserirGastoCommandHandler>();
             services.AddScoped<IRequestHandler<InserirCategoriaCommand, ValidationResult>, InserirCategoriaCommandHandler>();
             services.AddScoped<IRequestHandler<InserirTagCommand, ValidationResult>, InserirTagCommandHandler>();
+            services.AddScoped<IRequestHandler<AtualizarCategoriaCommand, ValidationResult>, AtualizarCategoriaCommandHandler>();
 
             // Application
             services.AddScoped<IMediatorHandler, MediatorHandler>();
@@ -29,6 +32,7 @@ namespace ControleGasto.API.Configuration
             services.AddScoped<ITagRepository, TagRepository>();
 
             // Queries
+            services.AddScoped<ICategoriaQueries, CategoriaQueries>();
         }
     }
 }

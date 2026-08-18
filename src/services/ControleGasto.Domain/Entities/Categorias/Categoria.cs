@@ -12,5 +12,11 @@ namespace ControleGasto.Domain.Entities.Categorias
             Nome = nome;
             Cor = cor;
         }
+
+        public void Atualizar(string nome, string cor)
+        {
+            Nome = nome;
+            Cor = cor;
+        }
     }
 }
