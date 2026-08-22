@@ -12,6 +12,22 @@ namespace ControleGasto.Application.Queries.Categorias
             _categoriaRepository = categoriaRepository;
         }
 
+        public async Task<CategoriaDto?> BuscarCategoriasPorId(Guid idCatgoria)
+        {
+            var categoria = await _categoriaRepository.BuscarPorId(idCatgoria);
+
+            if (categoria is null) return null;
+
+            var categegoria = new CategoriaDto
+            {
+                Id = categoria.Id,
+                Nome = categoria.Nome,
+                Cor = categoria.Cor
+            };
+
+            return categegoria;
+        }
+
         public async Task<IEnumerable<CategoriaDto>> BuscarTodasCategorias()
         {
             var categorias = await _categoriaRepository.BuscarTodos();

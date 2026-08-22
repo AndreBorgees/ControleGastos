@@ -1,4 +1,5 @@
 ﻿using ControleGasto.Application.Commands.Categorias.Atualizar;
+using ControleGasto.Application.Commands.Categorias.Excluir;
 using ControleGasto.Application.Commands.Categorias.Inserir;
 using ControleGasto.Application.DTOs;
 using ControleGasto.Application.Queries.Categorias;
@@ -20,13 +21,6 @@ namespace ControleGasto.API.Controllers
             _categoriaQueries = categoriaQueries;
         }
 
-        [HttpPost("v1/categorias")]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<IActionResult> AdicionarGasto([FromBody] InserirCategoriaCommand command)
-        {
-            return CustomResponse(await _mediator.SendCommand(command));
-        }
-
         [HttpGet("v1/categorias")]
         [ProducesResponseType(typeof(CategoriaDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
@@ -37,10 +31,35 @@ namespace ControleGasto.API.Controllers
             return categorias == null ? NotFound() : CustomResponse(categorias);
         }
 
+        [HttpGet("v1/categorias/{idCategoria}")]
+        [ProducesResponseType(typeof(CategoriaDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<IActionResult> BuscarCategoriaPorId([FromRoute] Guid idCategoria)
+        {
+            var catgoria = await _categoriaQueries.BuscarCategoriasPorId(idCategoria);
+
+            return catgoria == null ? NotFound() : CustomResponse(catgoria);
+        }
+
+        [HttpPost("v1/categorias")]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<IActionResult> AdicionarGasto([FromBody] InserirCategoriaCommand command)
+        {
+            return CustomResponse(await _mediator.SendCommand(command));
+        }
+
         [HttpPut("v1/categorias")]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
         public async Task<IActionResult> AtualizarCategoria([FromBody] AtualizarCategoriaCommand command) 
         {
+            return CustomResponse(await _mediator.SendCommand(command));
+        }
+
+        [HttpDelete("v1/categorias/{idCategoria}")]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<IActionResult> DeletarCategoria([FromRoute] Guid idCategoria)
+        {
+            var command = new DeletarCategoriaCommand { IdCategoria = idCategoria };
             return CustomResponse(await _mediator.SendCommand(command));
         }
     }
