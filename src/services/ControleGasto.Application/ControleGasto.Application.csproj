@@ -6,7 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Folder Include="Commands\Dashboards\" />
-    <Folder Include="Commands\Gastos\Excluir\" />
     <Folder Include="Commands\Receitas\" />
   </ItemGroup>
   <ItemGroup>

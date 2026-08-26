@@ -4,6 +4,7 @@ namespace ControleGasto.Domain.Entities.Gastos
 {
     public sealed class GastoBuilder
     {
+        private Guid _id;
         private Guid _idCategoria;
         private Guid _idTag;
         private Guid _idUsuario;
@@ -13,6 +14,12 @@ namespace ControleGasto.Domain.Entities.Gastos
         private DateOnly _data;
 
         private FormaPagamento _formaPagamento;
+
+        public GastoBuilder ComOId(Guid id)
+        {
+            _id = id;
+            return this;
+        }
 
         public GastoBuilder ParaOUsuario(Guid idUsuario)
         {
@@ -60,6 +67,7 @@ namespace ControleGasto.Domain.Entities.Gastos
         {
             return new Gasto
             {
+                Id = _id,
                 IdUsuario = _idUsuario,
                 IdCategoria = _idCategoria,
                 IdTag = _idTag,
