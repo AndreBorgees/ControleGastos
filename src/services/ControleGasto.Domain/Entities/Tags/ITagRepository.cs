@@ -9,7 +9,7 @@ namespace ControleGasto.Domain.Entities.Tags
         Task<IEnumerable<Tag>> BuscarTodos();
         void Adicionar(Tag tag);
         void Atualizar(Tag tag);
-        void Deletear(Tag gasto);
+        void Deletear(Tag tag);
         DbConnection GetConnection();
     }
 }

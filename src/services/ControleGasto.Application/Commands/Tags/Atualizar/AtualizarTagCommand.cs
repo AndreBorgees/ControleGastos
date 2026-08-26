@@ -5,8 +5,8 @@ namespace ControleGasto.Application.Commands.Tags.Atualizar
 {
     public sealed class AtualizarTagCommand : Command
     {
-        public Guid Id { get; }
-        public string Nome { get; } = string.Empty;
+        public Guid Id { get; set; }
+        public string Nome { get; set; } = string.Empty;
 
         public override bool IsValid()
         {
@@ -19,7 +19,8 @@ namespace ControleGasto.Application.Commands.Tags.Atualizar
             public AtualizarTagCommandValidation()
             {
                 RuleFor(g => g.Id)
-                    .NotEqual(Guid.Empty)
+                    .NotEmpty()
+                    .NotNull()
                     .WithMessage("O Id da tag é obrigatório.");
                 RuleFor(c => c.Nome)
                     .NotEmpty().WithMessage("O nome da tag é obrigatório.")

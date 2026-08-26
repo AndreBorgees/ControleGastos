@@ -5,9 +5,12 @@ using ControleGasto.Application.Commands.Gasto.Atualizar;
 using ControleGasto.Application.Commands.Gastos.Atualizar;
 using ControleGasto.Application.Commands.Gastos.Excluir;
 using ControleGasto.Application.Commands.Gastos.Inserir;
+using ControleGasto.Application.Commands.Tags.Atualizar;
+using ControleGasto.Application.Commands.Tags.Excluir;
 using ControleGasto.Application.Commands.Tags.Inserir;
 using ControleGasto.Application.Queries.Categorias;
 using ControleGasto.Application.Queries.Gastos;
+using ControleGasto.Application.Queries.Tags;
 using ControleGasto.Domain.Entities.Categorias;
 using ControleGasto.Domain.Entities.Gastos;
 using ControleGasto.Domain.Entities.Tags;
@@ -27,9 +30,11 @@ namespace ControleGasto.API.Configuration
             services.AddScoped<IRequestHandler<InserirCategoriaCommand, ValidationResult>, InserirCategoriaCommandHandler>();
             services.AddScoped<IRequestHandler<InserirTagCommand, ValidationResult>, InserirTagCommandHandler>();
             services.AddScoped<IRequestHandler<AtualizarCategoriaCommand, ValidationResult>, AtualizarCategoriaCommandHandler>();
-            services.AddScoped<IRequestHandler<DeletarCategoriaCommand, ValidationResult>, DeletarCategoriaCommandHandler>();
             services.AddScoped<IRequestHandler<AtualizarGastoCommand, ValidationResult>, AtualizarGastoCommandHandler>();
+            services.AddScoped<IRequestHandler<AtualizarTagCommand, ValidationResult>, AtualizarTagCommandHandler>();
+            services.AddScoped<IRequestHandler<DeletarCategoriaCommand, ValidationResult>, DeletarCategoriaCommandHandler>();
             services.AddScoped<IRequestHandler<DeletarGastoCommand, ValidationResult>, DeletarGastoCommandHandler>();
+            services.AddScoped<IRequestHandler<DeletarTagCommand, ValidationResult>, DeletarTagCommandHandler>();
 
             // Application
             services.AddScoped<IMediatorHandler, MediatorHandler>();
@@ -42,6 +47,7 @@ namespace ControleGasto.API.Configuration
             // Queries
             services.AddScoped<ICategoriaQueries, CategoriaQueries>();
             services.AddScoped<IGastoQueries, GastoQueries>();
+            services.AddScoped<ITagQueries, TagQueries>();
         }
     }
 }
