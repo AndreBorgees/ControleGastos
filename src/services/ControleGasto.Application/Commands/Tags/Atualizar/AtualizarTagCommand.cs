@@ -10,13 +10,13 @@ namespace ControleGasto.Application.Commands.Tags.Atualizar
 
         public override bool IsValid()
         {
-            ValidationResult = new AtualizarTagCommandValidation().Validate(this);
+            ValidationResult = new AtualizarTagValidation().Validate(this);
             return ValidationResult.IsValid;
         }
 
-        public class AtualizarTagCommandValidation : AbstractValidator<AtualizarTagCommand>
+        public class AtualizarTagValidation : AbstractValidator<AtualizarTagCommand>
         {
-            public AtualizarTagCommandValidation()
+            public AtualizarTagValidation()
             {
                 RuleFor(g => g.Id)
                     .NotEmpty()

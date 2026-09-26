@@ -11,13 +11,13 @@ namespace ControleGasto.Application.Commands.Categorias.Atualizar
 
         public override bool IsValid()
         {
-            ValidationResult = new AtualizarCategoriaCommandValidator().Validate(this);
+            ValidationResult = new AtualizarCategoriaValidation().Validate(this);
             return ValidationResult.IsValid;
         }
 
-        public class AtualizarCategoriaCommandValidator : AbstractValidator<AtualizarCategoriaCommand>
+        public class AtualizarCategoriaValidation : AbstractValidator<AtualizarCategoriaCommand>
         {
-            public AtualizarCategoriaCommandValidator()
+            public AtualizarCategoriaValidation()
             {
                 RuleFor(c => c.Id)
                     .NotEmpty()

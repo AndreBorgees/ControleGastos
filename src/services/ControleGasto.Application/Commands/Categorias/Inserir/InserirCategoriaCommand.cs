@@ -10,13 +10,13 @@ namespace ControleGasto.Application.Commands.Categorias.Inserir
 
         public override bool IsValid()
         {
-            ValidationResult = new InserirCategoriaCommandValidator().Validate(this);
+            ValidationResult = new InserirCategoriaValidation().Validate(this);
             return ValidationResult.IsValid;
         }
 
-        public class InserirCategoriaCommandValidator : AbstractValidator<InserirCategoriaCommand>
+        public class InserirCategoriaValidation : AbstractValidator<InserirCategoriaCommand>
         {
-            public InserirCategoriaCommandValidator()
+            public InserirCategoriaValidation()
             {
                 RuleFor(c => c.Nome)
                     .NotEmpty().WithMessage("O nome da categoria é obrigatório.")

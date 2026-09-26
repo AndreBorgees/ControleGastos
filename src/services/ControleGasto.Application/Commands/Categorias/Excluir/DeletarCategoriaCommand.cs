@@ -9,13 +9,13 @@ namespace ControleGasto.Application.Commands.Categorias.Excluir
 
         public override bool IsValid()
         {
-            ValidationResult = new DeletarCategoriaValidator().Validate(this);
+            ValidationResult = new DeletarCategoriaValidation().Validate(this);
             return ValidationResult.IsValid;
         }
 
-        public class DeletarCategoriaValidator : AbstractValidator<DeletarCategoriaCommand>
+        public class DeletarCategoriaValidation : AbstractValidator<DeletarCategoriaCommand>
         {
-            public DeletarCategoriaValidator()
+            public DeletarCategoriaValidation()
             {
                 RuleFor(c => c.IdCategoria)
                     .NotEmpty()
