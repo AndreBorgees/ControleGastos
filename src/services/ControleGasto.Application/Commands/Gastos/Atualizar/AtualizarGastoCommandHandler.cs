@@ -1,5 +1,4 @@
-﻿using ControleGasto.Application.Commands.Gasto.Atualizar;
-using ControleGasto.Domain.Entities.Gastos;
+﻿using ControleGasto.Domain.Entities.Gastos;
 using Core.Messages;
 using FluentValidation.Results;
 using MediatR;

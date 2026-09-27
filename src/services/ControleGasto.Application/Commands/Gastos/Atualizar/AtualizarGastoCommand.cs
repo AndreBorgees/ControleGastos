@@ -3,7 +3,7 @@ using Core.Messages;
 using FluentValidation;
 using FluentValidation.Results;
 
-namespace ControleGasto.Application.Commands.Gasto.Atualizar
+namespace ControleGasto.Application.Commands.Gastos.Atualizar
 {
     public class AtualizarGastoCommand : Command
     {

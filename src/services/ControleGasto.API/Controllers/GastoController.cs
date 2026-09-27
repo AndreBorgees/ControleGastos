@@ -1,4 +1,4 @@
-﻿using ControleGasto.Application.Commands.Gasto.Atualizar;
+﻿using ControleGasto.Application.Commands.Gastos.Atualizar;
 using ControleGasto.Application.Commands.Gastos.Excluir;
 using ControleGasto.Application.Commands.Gastos.Inserir;
 using ControleGasto.Application.DTOs;

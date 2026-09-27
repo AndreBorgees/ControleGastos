@@ -15,7 +15,7 @@ namespace ControleGasto.Infrastructure.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.1");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.11");
 
             modelBuilder.Entity("ControleGasto.Domain.Entities.Categorias.Categoria", b =>
                 {
@@ -77,6 +77,45 @@ namespace ControleGasto.Infrastructure.Migrations
                     b.ToTable("gastos", (string)null);
                 });
 
+            modelBuilder.Entity("ControleGasto.Domain.Entities.Receitas.Receita", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateOnly>("Data")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("FormaRecebimento")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("IdCategoria")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("IdTag")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("IdUsuario")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Valor")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdCategoria");
+
+                    b.HasIndex("IdTag");
+
+                    b.ToTable("receitas", (string)null);
+                });
+
             modelBuilder.Entity("ControleGasto.Domain.Entities.Tags.Tag", b =>
                 {
                     b.Property<Guid>("Id")
@@ -94,6 +133,25 @@ namespace ControleGasto.Infrastructure.Migrations
                 });
 
             modelBuilder.Entity("ControleGasto.Domain.Entities.Gastos.Gasto", b =>
+                {
+                    b.HasOne("ControleGasto.Domain.Entities.Categorias.Categoria", "Categoria")
+                        .WithMany()
+                        .HasForeignKey("IdCategoria")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ControleGasto.Domain.Entities.Tags.Tag", "Tag")
+                        .WithMany()
+                        .HasForeignKey("IdTag")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Categoria");
+
+                    b.Navigation("Tag");
+                });
+
+            modelBuilder.Entity("ControleGasto.Domain.Entities.Receitas.Receita", b =>
                 {
                     b.HasOne("ControleGasto.Domain.Entities.Categorias.Categoria", "Categoria")
                         .WithMany()

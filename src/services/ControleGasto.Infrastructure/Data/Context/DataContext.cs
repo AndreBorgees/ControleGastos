@@ -1,5 +1,6 @@
 ﻿using ControleGasto.Domain.Entities.Categorias;
 using ControleGasto.Domain.Entities.Gastos;
+using ControleGasto.Domain.Entities.Receitas;
 using ControleGasto.Domain.Entities.Tags;
 using Core.Data;
 using FluentValidation.Results;
@@ -18,6 +19,7 @@ namespace ControleGasto.Infrastructure.Data.Context
         }
         
         public DbSet<Gasto> Gastos { get; set; }
+        public DbSet<Receita> Receitas { get; set; }
         public DbSet<Tag> Tags { get; set; }
         public DbSet<Categoria> Categorias { get; set; }
 
