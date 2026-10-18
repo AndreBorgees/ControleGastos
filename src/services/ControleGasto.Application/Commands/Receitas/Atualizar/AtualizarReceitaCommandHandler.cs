@@ -18,24 +18,21 @@ namespace ControleGasto.Application.Commands.Receitas.Atualizar
         {
             if (!request.IsValid()) return request.ValidationResult;
 
-            var receitaExistente = await _receitaRepository.BuscarPorId(request.Id);
+            var receita = await _receitaRepository.BuscarPorId(request.Id);
 
-            if (receitaExistente is null)
+            if (receita is null)
             {
                 AdicionarErro("Receita não encontrada.");
                 return ValidationResult;
             }
 
-            var receita = new ReceitaBuilder()
-                .ComOId(request.Id)
-                .ParaOUsuario(request.IdUsuario)
-                .ComIdTag(request.IdTag)
-                .ComIdCategoria(request.IdCategoria)
-                .NaData(request.Data)
-                .ComValor(request.Valor)
-                .ComDescricao(request.Descricao)
-                .ComFormaRecebimento(request.FormaRecebimento)
-                .Build();
+            receita.Atualizar(
+                request.IdCategoria,
+                request.IdTag,
+                request.Valor,
+                request.Descricao,
+                request.Data,
+                request.FormaRecebimento);
 
             _receitaRepository.Atualizar(receita);
 

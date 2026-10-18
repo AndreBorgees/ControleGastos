@@ -11,7 +11,7 @@ namespace ControleGasto.Domain.Entities.Tags
             DefinirNome(nome);
         }
 
-        public void AtualizarNome(string nome)
+        public void Atualizar(string nome)
         {
             DefinirNome(nome);
         }

@@ -26,7 +26,7 @@ namespace ControleGasto.Application.Commands.Tags.Atualizar
                 return ValidationResult;
             }
 
-            tag.AtualizarNome(request.Nome);
+            tag.Atualizar(request.Nome);
 
             _tagRepository.Atualizar(tag);
 

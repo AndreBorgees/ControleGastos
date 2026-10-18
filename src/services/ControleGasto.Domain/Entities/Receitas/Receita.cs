@@ -19,5 +19,15 @@ namespace ControleGasto.Domain.Entities.Receitas
 
         public Categoria Categoria { get; set; } = null!;
         public Tag Tag { get; set; } = null!;
+
+        public void Atualizar(Guid idCategoria, Guid idTag, decimal valor, string descricao, DateOnly data, FormaRecebimento formaRecebimento)
+        {
+            IdCategoria = idCategoria;
+            IdTag = idTag;
+            Valor = valor;
+            Descricao = descricao;
+            Data = data;
+            FormaRecebimento = formaRecebimento;
+        }
     }
 }

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "TrelloMcp": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "C:\\Users\\Andre\\OneDrive\\Documentos\\Projetos\\.NET\\ExecutaTarefaTrelloMCP\\ExecutaTarefaTrelloMCP"
+      ]
+    }
+  }
+}

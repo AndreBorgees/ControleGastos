@@ -18,23 +18,21 @@ namespace ControleGasto.Application.Commands.Gastos.Atualizar
         {
             if (!request.IsValid()) return request.ValidationResult;
 
-            var gastoExistente = await _gastoRepository.BuscarPorId(request.Id);
+            var gasto = await _gastoRepository.BuscarPorId(request.Id);
 
-            if (gastoExistente is null)
+            if (gasto is null)
             {
                 AdicionarErro("Gasto não encontrado.");
+                return ValidationResult;
             }
 
-            var gasto = new GastoBuilder()
-                .ComOId(request.Id)
-                .ParaOUsuario(request.IdUsuario)
-                .ComIdTag(request.IdTag)
-                .ComIdCategoria(request.IdCategoria)
-                .NaData(request.Data)
-                .ComValor(request.Valor)
-                .ComDescricao(request.Descricao)
-                .ComFormaPagamento(request.FormaPagamento)
-                .Build();
+            gasto.Atualizar(
+                request.IdCategoria,
+                request.IdTag,
+                request.Valor,
+                request.Descricao,
+                request.Data,
+                request.FormaPagamento);
 
             _gastoRepository.Atualizar(gasto);
 

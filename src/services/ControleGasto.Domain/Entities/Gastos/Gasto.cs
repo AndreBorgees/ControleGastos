@@ -19,5 +19,15 @@ namespace ControleGasto.Domain.Entities.Gastos
 
         public Categoria Categoria { get; set; } = null!;
         public Tag Tag { get; set; } = null!;
+
+        public void Atualizar(Guid idCategoria, Guid idTag, decimal valor, string descricao, DateOnly data, FormaPagamento formaPagamento)
+        {
+            IdCategoria = idCategoria;
+            IdTag = idTag;
+            Valor = valor;
+            Descricao = descricao;
+            Data = data;
+            FormaPagamento = formaPagamento;
+        }
     }
 }
